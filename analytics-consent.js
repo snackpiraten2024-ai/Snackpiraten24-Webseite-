@@ -18,8 +18,9 @@
     const script = document.createElement('script');
     script.id = 'sp-cloudflare-beacon';
     script.type = 'module';
-    // Query parameter is the documented alternative for dynamically inserted beacons.
-    script.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=6300efab33174025b26d6b076b0e918f';
+    // Use the original Cloudflare Web Analytics snippet, inserted only after consent.
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', JSON.stringify({token: '6300efab33174025b26d6b076b0e918f'}));
     document.head.appendChild(script);
   }
   const style = document.createElement('style');
